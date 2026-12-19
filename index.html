@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2545">
+<meta name="robots" content="noindex,nofollow">
+<title>EGR5 練習手冊</title>
+<style>
+:root{
+  --navy:#0b2545; --navy2:#13315c; --red:#c8102e; --bg:#f4f6fa; --card:#fff;
+  --ink:#1b2433; --sub:#6b7686; --line:#e3e8ef; --ok:#1a9b5b; --okbg:#e6f6ee; --bad:#d23b3b; --badbg:#fdecec;
+  --hl:#fff1b8; --tip:#eef4ff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;line-height:1.6}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
+header .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1;letter-spacing:.5px}
+header .back{color:#fff;font-size:15px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
+.stripe{height:4px;background:linear-gradient(90deg,var(--red) 0 30%,#fff 30% 34%,var(--navy2) 34%)}
+
+/* home */
+.hero{background:var(--card);border-radius:18px;padding:18px;margin:16px 0;display:flex;gap:16px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.ring{width:84px;height:84px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+.hero p{margin:0;color:var(--sub);font-size:14px}
+.hero h2{margin:0 0 4px;font-size:18px}
+.modes{display:grid;gap:10px}
+.mode{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:16px;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.05);border:2px solid transparent}
+.mode:active{transform:scale(.98)}
+.mode .ic{font-size:30px;width:44px;text-align:center}
+.mode b{display:block;font-size:18px}
+.mode span{color:var(--sub);font-size:14px}
+.mode.wrong b{color:var(--bad)}
+.sec-t{font-size:14px;color:var(--sub);margin:22px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.sec-t button{font-size:13px;color:var(--navy2);text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:14px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip small{opacity:.65;margin-left:3px}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;border:1.5px solid var(--line)}
+.seg button{flex:1;padding:8px 0;border-radius:9px;font-size:15px}
+.seg button.on{background:var(--navy);color:#fff}
+
+/* progress */
+.bar{height:6px;background:var(--line);border-radius:9px;margin:14px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .3s}
+.count{font-size:13px;color:var(--sub);display:flex;justify-content:space-between}
+
+/* flashcard */
+.flip{perspective:1200px;margin:14px 0}
+.fc{position:relative;min-height:340px;transition:transform .45s;transform-style:preserve-3d}
+.fc.back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:20px;padding:22px;box-shadow:0 4px 14px rgba(11,37,69,.08);display:flex;flex-direction:column;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.tag{font-size:13px;color:var(--sub);margin-bottom:10px}
+.q{font-size:21px;font-weight:700;line-height:1.5}
+.hint{margin-top:auto;text-align:center;color:var(--sub);font-size:14px;padding-top:16px}
+.ans{font-size:18px;line-height:1.75;white-space:pre-line}
+.ans b, .q b{background:linear-gradient(transparent 55%,var(--hl) 55%);font-weight:700;color:var(--navy)}
+.tipbox{background:var(--tip);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:15px}
+.tipbox::before{content:"💡 口訣　";font-weight:700}
+.more{margin-top:12px;font-size:14px;color:var(--sub)}
+.more summary{cursor:pointer;color:var(--navy2)}
+.more div{white-space:pre-line;margin-top:6px}
+.ref{margin-top:12px;font-size:12px;color:#9aa4b2}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.rate button{padding:15px;border-radius:14px;font-size:17px;font-weight:700}
+.rate .no{background:var(--badbg);color:var(--bad)}
+.rate .yes{background:var(--okbg);color:var(--ok)}
+.big{width:100%;padding:15px;border-radius:14px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;margin-top:10px}
+.big.ghost{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
+
+/* quiz */
+.qcard{background:var(--card);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 14px rgba(11,37,69,.08)}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:16px;line-height:1.5}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--sub)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:14px;font-size:16px}
+.fb.ok{background:var(--okbg)} .fb.bad{background:var(--badbg)}
+.fb h4{margin:0 0 6px;font-size:17px}
+.fb.ok h4{color:var(--ok)} .fb.bad h4{color:var(--bad)}
+.fb .ans{font-size:16px}
+
+/* order */
+.slots{display:grid;gap:8px;margin-top:16px}
+.slot{min-height:46px;border:1.5px dashed #c5cedb;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:15px;color:var(--sub)}
+.slot.fill{border-style:solid;border-color:var(--navy2);color:var(--ink);background:#f7f9fc}
+.slot.ok{border-color:var(--ok);background:var(--okbg)}
+.slot.bad{border-color:var(--bad);background:var(--badbg)}
+.slot .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pool button{padding:10px 13px;border-radius:12px;background:var(--navy);color:#fff;font-size:15px;text-align:left}
+.pool button.used{display:none}
+.small-note{font-size:13px;color:var(--sub);margin-top:8px}
+
+/* result */
+.result{text-align:center;padding:30px 0 10px}
+.result .score{font-size:56px;font-weight:800;color:var(--navy)}
+.result p{color:var(--sub);margin:4px 0 18px}
+.list{background:var(--card);border-radius:16px;overflow:hidden;margin-top:10px}
+.list div{padding:12px 14px;border-top:1px solid var(--line);font-size:15px}
+.list div:first-child{border-top:0}
+.empty{text-align:center;color:var(--sub);padding:40px 10px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in"><h1 id="title">✈️ EGR5 練習手冊</h1><button class="back hide" id="backBtn" onclick="go('home')">← 首頁</button></div></header>
+<div class="stripe"></div>
+<main class="wrap" id="app"></main>
+
+<script>
+// 2026 EGR5 總題庫（20261208 版）整理成練習題
+// a：重點答案（**粗體** = 要背的關鍵字）　tip：記憶口訣　ch：選擇題（第一個是正確答案）　ord：排順序題（正確順序）
+const CATS = {
+  lav:  { name: '洗手間・吸菸', icon: '🚻' },
+  sec:  { name: '滋擾・保安',   icon: '🛡️' },
+  pax:  { name: '特殊旅客',     icon: '👥' },
+  ped:  { name: '電子用品・電池', icon: '🔋' },
+  bag:  { name: '行李・旅行小物', icon: '🧳' },
+  med:  { name: '醫療・AED・往生', icon: '🩺' },
+  ops:  { name: '飛航作業',     icon: '✈️' },
+  a35:  { name: 'A35D・A350 機型', icon: '🛩️' },
+  door: { name: '艙門操作 Drill', icon: '🚪' },
+};
+
+const QS = [
+// ───────── 洗手間・吸菸 ─────────
+{c:'lav', q:'下降、放輪前做安全檢查，旅客還在洗手間裡？',
+ a:'**敲門示警**，要求回座、提醒遵守安全指示；勸不動 → **回報座艙長**。',
+ ref:'CH 2.6.P5.5.1.5.2',
+ ch:['敲門示警請他回座，勸不動再回報座艙長','直接回報機長，不用先敲門','等旅客自己出來就好','用鑰匙開門請旅客出來']},
+{c:'lav', q:'旅客說因生理因素一定要繼續用洗手間，沒辦法回座？',
+ a:'確認後**通知座艙長**；告訴他快降落了，**抓洗手間內扶手**保護自己；**落地後等組員通知**才能出來。',
+ more:'座艙長回報飛航組員（說明已提醒過）後才報 Cabin Ready；停妥、安全帶燈熄了，組員再通知他出來。',
+ ref:'CH 2.6.P5.5.1.5.2',
+ ch:['通知座艙長，請他抓扶手，落地後等組員通知再出來','一定要強制他立刻回座','讓他留在洗手間，不用通報任何人','等他出來才可以報 Cabin Ready']},
+{c:'lav', q:'飛機還沒停妥，旅客自己從洗手間衝出來？',
+ a:'立刻請他**坐最近的空位、繫好安全帶**；確認狀況後回報座艙長。',
+ ref:'CH 2.6.P5.5.1.5.2',
+ ch:['請他坐最近的空位繫好安全帶，再回報座艙長','請他走回自己原本的座位','請他站在廚房等停妥','請他回洗手間待著']},
+{c:'lav', q:'CI-904 43D 旅客在洗手間抽電子煙，**有證人**？',
+ a:'**不用警告函**。座艙長報機長 → 機長請地勤**通報目的地航警** → 到站**指認**旅客。',
+ tip:'有證人 ➜ 直接報警；沒證人 ➜ 警告函',
+ ref:'CH 2.12.P2.3.5',
+ ch:['不用警告函，機長請地勤通報目的地航警，到站指認','先發警告函，再犯才報警','沒收電子煙就好','請旅客自己填檢舉書']},
+{c:'lav', q:'疑似在洗手間抽菸，但**沒有物證也沒有證人**？',
+ a:'**發警告函**：明確告知已違法，再犯會通報目的地航警。',
+ tip:'有證人 ➜ 直接報警；沒證人 ➜ 警告函',
+ ref:'CH 2.12.P2.3.5',
+ ch:['發警告函，告知再犯會通報航警','直接通報目的地航警','口頭提醒就好，不用任何文件','請機長廣播警告全機旅客']},
+{c:'lav', q:'旅客收了警告函之後**又抽菸**？落地前要請目擊者填什麼？',
+ a:'依**報警機制**處理（有沒有觸發煙偵都一樣）；請目擊旅客或組員（**非檢舉者**）填**檢舉書**。',
+ ref:'CH 2.12.P2.3.5.2',
+ ch:['依報警機制處理，請非檢舉者的目擊者填檢舉書','再發一張警告函','請檢舉者本人填報警意願確認書','只要登 CLB 就好']},
+{c:'lav', q:'組員在洗手間噴髮膠，不小心觸發煙霧偵測器？請排順序',
+ ord:['檢查洗手間垃圾桶、確認狀況','座艙長登錄 CLB','回報機長登錄 TLB','落地後立即回報空服處辦公室'],
+ a:'**查垃圾桶** → 座艙長登 **CLB** → 機長登 **TLB** → 落地回報**空服處辦公室**。',
+ tip:'垃圾桶 → CLB（客艙）→ TLB（技術）→ 辦公室',
+ ref:'CH 2.12.P1.3.4'},
+{c:'lav', q:'「檢舉書」和「違規使用干擾飛航或通訊器材檢舉書」差在哪？',
+ a:'「干擾飛航…檢舉書」**只用在返台航班、旅客違規用電子用品**；其他所有航班和滋擾狀況都用一般「**檢舉書**」。',
+ tip:'返台 + 電子用品 = 干擾飛航那張',
+ ref:'附錄四 P5、P6',
+ ch:['干擾飛航那張只用在返台航班旅客違規用電子用品','干擾飛航那張用在所有航班的滋擾','一般檢舉書只用在返台航班','兩張可以互相替代']},
+{c:'lav', q:'警告函和檢舉書放在機上哪裡？',
+ a:'**航空保安袋檢查紀錄表文件夾**。',
+ ref:'CH 1.3.5.P5',
+ ch:['航空保安袋檢查紀錄表文件夾','座艙長的 iPad 裡','1L 的 FAP 旁','EMK 醫療箱內']},
+{c:'lav', q:'怎麼檢查洗手間垃圾桶內的滅火器？Boeing 和 Airbus 差在哪？',
+ a:'兩種都要：蓋板**關妥密合、會自動彈回**。\n**Boeing** 看溫度貼紙，感應點全部**灰色**；**Airbus** 看壓力針在**綠色**範圍。',
+ tip:'波「灰」空「綠」：Boeing 灰、Airbus 綠',
+ ref:'CH 2.1.P4.4.1.8',
+ ch:['Boeing 溫度貼紙全灰色；Airbus 壓力針在綠色','Boeing 壓力針綠色；Airbus 溫度貼紙灰色','兩種都看溫度貼紙要白色','兩種都看壓力針在紅色']},
+
+// ───────── 滋擾・保安 ─────────
+{c:'sec', q:'15A 旅客說 15B 一直碰她的身體？',
+ a:'**立即制止**、告知違法 → 回報座艙長，**座艙長發警告函** → 協助**換座位**；持續關心受害者、監控滋擾者。',
+ more:'受害者要報警：座艙長報機長、通報當地航警，並填檢舉書做佐證。',
+ ref:'CH 1.3.5.P3.5.3.4',
+ ch:['立即制止告知違法，回報座艙長發警告函，協助換座位','先觀察，確定後再處理','請 15A 自己跟 15B 溝通','直接請機長廣播']},
+{c:'sec', q:'性騷擾受害者**不想報警**，落地前要準備什麼？',
+ a:'請旅客填「**機上性騷擾事件旅客報警意願確認書**」存查（尊重隱私）。',
+ ref:'CH 1.3.5.P3.5.3.4',
+ ch:['機上性騷擾事件旅客報警意願確認書','檢舉書','警告函','違規使用干擾飛航或通訊器材檢舉書']},
+{c:'sec', q:'受騷擾的是**未成年**，而且不想報警？',
+ a:'**仍然協助報警**。',
+ ch:['仍然協助報警','尊重意願，填報警意願確認書','等家長決定','只登 CLB 就好']},
+{c:'sec', q:'PIL 上 42A 是 IFP，IFP 是什麼？航程中要做什麼？',
+ a:'**In-Flight Pilferage 空中竊案可疑旅客**。加強**巡視監控**、**調整燈光**。\n**不可告知旅客、不差別待遇、不外流資料**。',
+ ref:'CH 1.3.5.P4.5.6',
+ ch:['空中竊案可疑旅客，加強巡視監控、不可讓他知道','空中滋擾旅客，要發警告函','需要特殊餐的旅客','優先下機旅客']},
+{c:'sec', q:'SPWL 是什麼？可以告訴旅客嗎？',
+ a:'**Special Passenger Watch List 特殊觀察旅客名單**（曾有非理性或滋擾行為）。\n**不可告知**、不差別待遇、不外流資料。',
+ tip:'IFP、SPWL 都一樣：不說、不差別、不外流',
+ ref:'CH 1.3.5.P4.5.5',
+ ch:['特殊觀察旅客名單，不可告知也不差別待遇','特殊觀察名單，要主動告知並換位','重要貴賓名單，要特別服務','需要協助撤離的旅客名單']},
+{c:'sec', q:'客艙威脅四等級，由輕到重排列',
+ ord:['LEVEL 1 言語威脅','LEVEL 2 肢體暴力攻擊','LEVEL 3 人員生命遭受威脅','LEVEL 4 意圖或實際強行闖入駕駛艙'],
+ a:'L1 **言語** → L2 **肢體** → L3 **生命** → L4 **闖駕駛艙**。\n**LEVEL 3 以上**執行駕駛艙 **LOCK DOWN**。',
+ tip:'嘴 → 手 → 命 → 門；3 級以上鎖門',
+ ref:'CH 1.3.1.P3.5.6、P4.5.6'},
+{c:'sec', q:'幾級以上要執行駕駛艙 LOCK DOWN？',
+ a:'**LEVEL 3（人員生命遭受威脅）以上**。',
+ ref:'CH 1.3.1.P4.5.6',
+ ch:['LEVEL 3 以上','LEVEL 1 以上','LEVEL 2 以上','只有 LEVEL 4']},
+{c:'sec', q:'發現疑似爆裂物，處理程序排順序',
+ ord:['確認','通報','疏散','隔離','管理'],
+ a:'**確認 → 通報 → 疏散 → 隔離 → 管理**。檢查表用 iCS 查（附錄六 P2）。',
+ tip:'確通疏隔管',
+ ref:'CH 1.3.3.P2.3.3'},
+{c:'sec', q:'LRBL 是什麼？各機型在哪個門？',
+ a:'**航空器爆炸最低危害位置**（Least Risk Bomb Location）。\n**A350、A330、A321 → 4R**；**B777 → 5R**；**B738 → 3R**。',
+ tip:'空巴都 4R；777 五、738 三',
+ ref:'附錄六',
+ ch:['A350/A330/A321 4R，B777 5R，B738 3R','全部機型都是 1L','A350 5R，B777 4R，B738 2R','全部機型都是最後方洗手間']},
+{c:'sec', q:'電子用品（PED）起火滅完後，要放哪裡？',
+ a:'泡在裝**水或非酒精液體**的洗手間垃圾桶或空容器，放**最後方洗手間**隔離、固定、持續監控。',
+ ref:'附錄六',
+ ch:['泡水或非酒精液體，放最後方洗手間隔離監控','放進上方行李櫃關好','用毛毯包起來放 LRBL 門邊座位','交給旅客自己保管']},
+{c:'sec', q:'旅客起飛前**放棄搭機**，要做什麼程序？查哪裡？',
+ a:'**PARTIAL SECURITY CHECK**。\n查：他的登機動線、活動區域（上方行李櫃、椅袋、座椅下、座位前後）＋**所有洗手間**。',
+ ref:'CH 1.3.7.P2.4.2.1.2',
+ ch:['PARTIAL SECURITY CHECK，含動線、座位周圍和所有洗手間','FULL SECURITY CHECK 全機','只查他的座位','不用檢查，地勤會處理']},
+{c:'sec', q:'旅客登機後要回候機室拿免稅品？',
+ a:'確認他的**隨身行李全帶下機**、組員**陪同**到機外、**登機證交地勤**；關門前確認他已回來。',
+ ref:'CH 1.3.7.P3.4.3.3',
+ ch:['行李全帶下、組員陪同出去、登機證交地勤','不可以，請他落地再買','讓他自己去，行李留在座位','請地勤幫他拿，旅客不准下機']},
+{c:'sec', q:'起飛前看到引擎吸入不明物，可以聯絡駕駛艙嗎？',
+ a:'**可以**。影響安全的緊急狀況（任三）：客艙**有煙、有火**、異常**燃油味**、機身異常**震動聲響**、**艙壓**異常。',
+ ref:'CH 1.5.2.P1.5.2.1',
+ ch:['可以，影響航機安全就可以聯絡','不行，駕駛艙靜默中','只能落地後再報告','要先問座艙長同意才行']},
+{c:'sec', q:'駕駛艙靜默是什麼時候？',
+ a:'① **後推起** → 起飛後聽到「**Cabin Crew 10,000**」止\n② 下降聽到「**Cabin Crew 10,000**」起 → 落地停妥、**安全帶燈熄**止',
+ tip:'後推到一萬、一萬到熄燈',
+ ref:'CH 1.5.2.P1.5.1',
+ ch:['後推到上升 Cabin Crew 10,000；下降 10,000 到停妥安全帶燈熄','起飛前 5 分鐘到落地','全程都是靜默','只有起飛和降落那一分鐘']},
+
+// ───────── 特殊旅客 ─────────
+{c:'pax', q:'14 歲、175 公分的旅客坐出口座位，可以嗎？',
+ a:'**不行**：**未滿 15 歲**不可坐出口座位（看年齡不看身高）。',
+ ref:'CH 2.9.1.P1.4.1',
+ ch:['不行，未滿 15 歲不可以','可以，身高夠就行','可以，有家長同意就行','可以，只要會說英文']},
+{c:'pax', q:'出口座位**不可以**安排哪些旅客？',
+ a:'**未滿 15 歲**、**病患與身心障礙**、**帶幼童**、**帶佔位行李**、**DEPU 被遣送**、**DEPA 受戒護人與戒護人員**。',
+ tip:'小、病、幼、佔、遣、押',
+ ref:'CH 2.9.1.P1.4.1',
+ ch:['以上皆是（未滿15、病患身障、帶幼童、帶佔位行李、DEPU、DEPA）','只有未滿 15 歲','只有病患與身障','只有 DEPU 和 DEPA']},
+{c:'pax', q:'CI-781 PIL 顯示 DEPU 12 人，可以嗎？',
+ a:'**DEPU 上限 10 人**，超過要**企安室同意**專案處理。',
+ ref:'CH 1.3.6.P2.4.3.1、P3.4.6',
+ ch:['不行，上限 10 人，超過要企安室同意','可以，沒有上限','上限 5 人','上限 12 人剛好可以']},
+{c:'pax', q:'DEPU 登機、離機順序？座位怎麼排？',
+ a:'**最後登機**；離機時座艙長把文件**交地勤簽收並指認**。\n座位：**分散**、**不坐緊急出口**、盡量**不坐走道**。',
+ more:'所以 41~44 排 DEG 集中不行（就算專案也不行）；D、G 是走道原則上不排，E 可以。',
+ ref:'CH 1.3.6.P2.4.3.1~4.3.2.3',
+ ch:['最後登機；座位分散、不坐出口、盡量不坐走道','優先登機；全部集中坐方便看管','最後登機；全部排在走道方便組員看','優先登機；排在緊急出口']},
+{c:'pax', q:'CI-791 低危險 DEPA 7 名、高危險 DEPA 2 名，可以嗎？',
+ a:'**不行**：**高危險每班最多 1 名**。低危險**無上限**，但每位要有 1 名戒護人。\nDEPA：**優先登機、最後離機**。',
+ tip:'DEPU 最後上；DEPA 最先上、最後下',
+ ref:'CH 1.3.6.P2.4.4.1、4.4.2',
+ ch:['不行，高危險每班最多 1 名','可以，低危險上限 10 名','不行，低危險上限 5 名','可以，DEPA 沒有限制']},
+{c:'pax', q:'DEPA（受戒護人）登機、離機順序？',
+ a:'**優先登機、最後離機**。',
+ ref:'CH 1.3.6.P2.4.4.1',
+ ch:['優先登機、最後離機','最後登機、優先離機','最後登機、最後離機','和一般旅客一樣']},
+{c:'pax', q:'一班同時有 5 INAD、11 DEPU、低危 DEPA 11、高危 DEPA 2，可以嗎？',
+ a:'**不行**。可以同時載，但 **DEPU ≤10**、**高危 DEPA ≤1**、低危 DEPA **無上限**。特殊情況企安室同意可專案。',
+ tip:'DEPU 10、高危 1、低危不限',
+ ref:'CH 1.3.6.P2、P3',
+ ch:['不行，DEPU 超過 10、高危超過 1','可以，四種都沒上限','不行，INAD 不能和 DEPU 同班','可以，只要分散坐']},
+{c:'pax', q:'4L 組員因亂流受傷不能工作，可以改坐 Z2 落地嗎？PSP 怎麼安排？',
+ a:'**不可以**。失能組員移到**旅客座椅**。\nPSP 坐**非工作崗位職責**的座位，做「**出口座位旅客簡報**」；組員低於最低派遣人數時，PSP 負責撤離開門，再加做「**PSP 任務簡報**」。',
+ ref:'CH 3.2.P2.4.2.2.1',
+ ch:['不可以；PSP 坐非工作崗位座位，做出口座位旅客簡報','可以，Z2 是組員座位','可以，只要繫好安全帶','不可以，要坐在駕駛艙']},
+{c:'pax', q:'帶嬰兒的旅客，要怎麼做安全提示？',
+ a:'協助**入座繫安全帶**（大人先繫、再抱寶寶）；提醒**扶手**操作小心；請看須知卡或影片了解**嬰兒救生衣**；說明緊急時責任區組員會協助。',
+ ref:'CH 2.16.P3.4.5',
+ ch:['協助繫安全帶、提醒扶手、看嬰兒救生衣資訊、緊急時會協助','把寶寶綁在大人的安全帶裡','請他坐緊急出口方便撤離','只要發嬰兒救生衣就好']},
+{c:'pax', q:'需要協助撤離的旅客，個別簡報要告知哪些？',
+ a:'① **安全帶** ② **氧氣面罩** ③ **救生衣**（位置和用法）④ **最近的兩個出口** ⑤ 依責任區組員指示到出口 ⑥ 需要協助時由預先指定的 **PSP** 帶著撤離。',
+ more:'可以請他看安全須知卡和影片精簡說明；視障旅客仍要用 DEMO 器材，並說明離前後出口幾排。',
+ ref:'CCOM CH 2.9.2.P1.4',
+ ch:['安全帶、氧氣面罩、救生衣、最近兩個出口、聽組員指示、PSP 協助','只要說最近的出口','只要給點字版須知','只要請家人照顧']},
+{c:'pax', q:'視障旅客的安全簡報？',
+ a:'用**人工安全示範裝備**說明救生衣、氧氣面罩；告訴他**離前後出口幾排**；給**點字版**須知和客艙平面圖（留在座位，離機後收回）。',
+ ch:['用示範裝備讓他摸、說明到出口幾排、給點字版','請他看安全示範影片','請鄰座旅客幫忙說明','不用特別簡報']},
+{c:'pax', q:'聽障旅客的安全簡報？',
+ a:'用**表情、手勢、嘴型**提示他看須知卡和安全示範；示範完**確認他看懂了**。',
+ ch:['表情手勢嘴型提示，示範後確認看懂','給點字版須知','用示範裝備讓他摸','不用特別簡報']},
+{c:'pax', q:'擔架旅客，緊急撤離時怎麼辦？',
+ a:'擔架**不能用**；請醫護或陪伴者把旅客抬離擔架，用 **Rautek Grip** 搬運逃生。',
+ ch:['擔架不能用，用 Rautek Grip 抬離逃生','連人帶擔架一起滑下滑梯','等所有人走完再處理','請 PSP 推擔架出去']},
+{c:'pax', q:'輪椅旅客（WCHC）緊急撤離？',
+ a:'手杖、拐杖、助步器**不能用**；先**問旅客怎麼協助**比較不會受傷；由陪伴者或預先指定的 **PSP** 協助。',
+ ch:['輔具不能用，先問他怎麼協助，由陪伴者或 PSP 幫忙','可以帶拐杖下滑梯','讓他坐輪椅下滑梯','最後一個才撤離，不用安排']},
+{c:'pax', q:'單獨旅行兒童（UM）的安全簡報？',
+ a:'提示看須知卡和安全示範；示範後**確認看懂**；緊急時**緊隨人潮**、照組員指示到出口。',
+ ch:['看須知卡和示範、確認看懂、緊急時跟著人潮走','請鄰座陌生旅客負責','讓他坐緊急出口','不用簡報，組員會抱他']},
+
+// ───────── 電子用品・電池 ─────────
+{c:'ped', q:'旅客使用可攜式電子用品的時機？',
+ a:'**關艙門起** → 落地後**廣播宣告可開通訊**止：傳輸類要**飛航模式**、關 Wi-Fi 和通訊。\n**PEDs Regulation** 廣播後可以開機使用。',
+ ref:'CH 2.8.P3.5.3.1',
+ ch:['關艙門到落地廣播前都要飛航模式','起飛後才要飛航模式','只有起降時要關機','全程都不能用']},
+{c:'ped', q:'組員的手機和公發 iPad，什麼時候要設飛航模式？',
+ a:'規範**和旅客一樣**：關艙門並廣播「**Cabin Door Close for Departure**」後。',
+ more:'公發 iPad 規範查：CCOM 搜「公發」、CEOM 搜「C-EFB 使用規範」。',
+ ref:'CH 2.8.P2.5.2.1',
+ ch:['關艙門並廣播 Cabin Door Close for Departure 後','組員不用設飛航模式','起飛後一萬呎','後推時']},
+{c:'ped', q:'公發 iPad 什麼時候能用？遇異常要旅客關機時，iPad 要關嗎？',
+ a:'**全程可以用**；要旅客關機時**也不用關**。',
+ ref:'CH 2.8.P2.5.2.2',
+ ch:['全程可用，也不用關','只能在地面用','要跟旅客一起關機','只有一萬呎以上能用']},
+{c:'ped', q:'公發 iPad 沒電可以充嗎？什麼時候、在哪充？',
+ a:'**可以**，**一萬呎以上**（開放機上電源時）。\n地點：**旅客空位**；A359/A33A*/B777 **VCC**；A35C 1L 摺疊桌旁牆面、G2F；A35D VCC、G1A、G2A、G4AR、CCRC；B787 **VCS**。\n**FAP、VCC/IFE 的 USB 孔不能用**（機務專用）。',
+ ref:'CH 2.8.P3.5.2.2 Rev43',
+ ch:['可以，一萬呎以上用 AC 插座；FAP 的 USB 不能用','不行，只能落地充','可以，插 FAP 的 USB 孔','可以，用自己的行動電源隨時充']},
+{c:'ped', q:'行動電源航程中可以用嗎？可以用機上電源充嗎？',
+ a:'航程中**禁止使用或充電**，也**不能用機上電源**充；建議旅客**不要放上方行李櫃**。\n藍牙耳機**充電盒視同行動電源**，也不能充。',
+ ref:'CH 2.8.P4.5.3.3',
+ ch:['都不行；建議不要放上方行李櫃','可以用，但不能充','可以充，但不能用','一萬呎以上就可以']},
+{c:'ped', q:'旅客可以帶幾個行動電源？鋰電池限制？',
+ a:'行動電源每人**最多 2 個**。\n鋰離子或行動電源 **≤100 瓦時**、鋰金屬 **≤2 公克** → 每人最多 **20 只**。',
+ tip:'2 個行動電源；100Wh、2g、20 只',
+ ref:'CH 1.4.P6、P7',
+ ch:['行動電源最多 2 個；≤100Wh 或 ≤2g 的電池最多 20 只','行動電源最多 5 個','行動電源不限，電池最多 2 只','電池 ≤160Wh 都可以帶 20 只']},
+{c:'ped', q:'旅客自備攜帶式製氧機（POC），可以用機上電源嗎？備用電池呢？',
+ a:'可以全程使用，但**不能用機上電源**。\n備用電池**可以用**，但**不能在機上充電**。',
+ ref:'附錄十三 P1、CH 2.8.P4.5.3.3',
+ ch:['不能用機上電源；備用電池可用但不能在機上充','可以用機上電源','完全不能使用','備用電池可以在機上充']},
+{c:'ped', q:'CPAP（正壓呼吸器）可以用機上電源充電嗎？',
+ a:'**可以**，但要符合隨身行李和危險品規範；使用時機同個人電子用品。',
+ tip:'製氧機不行、CPAP 可以',
+ ref:'附錄十三 P8.4',
+ ch:['可以，符合行李和危險品規範即可','不行，和製氧機一樣','只能用自己的電池','要機長同意才行']},
+{c:'ped', q:'藍牙耳機的規定？',
+ a:'經公司評估無干擾的藍牙短程裝置**可以全程使用**。\n**充電盒**（如 AirPods）**視同行動電源**，**不能用座椅/機上電源充電**。',
+ ref:'CH 2.8.P2.5.1.3、P4.5.3.3',
+ ch:['耳機可全程用；充電盒視同行動電源不能充','起降時不能用耳機','充電盒可以插座椅充','全程禁用藍牙']},
+
+// ───────── 行李・旅行小物 ─────────
+{c:'bag', q:'神像當佔位行李（CBBG），重量上限？包裝？加長安全帶幾條？',
+ a:'**≤75 公斤**；包裝**不可以是玻璃**；經濟艙加長安全帶 **4 條**（座艙長簽收）。',
+ tip:'75 公斤、不玻璃、4 條帶',
+ ref:'CH 2.7.2.P1.3.2、P2.3.4',
+ ch:['75 公斤、不可玻璃、4 條','100 公斤、不可木頭、2 條','50 公斤、不可金屬、1 條','75 公斤、不可塑膠、6 條']},
+{c:'bag', q:'CI-003（B777）72D 旅客帶大提琴佔位，CBBG 排 72E，可以嗎？',
+ a:'**不得宜**。要查**大型樂器座位表**；72D、72F、72G 等其他座位都**不得安排旅客**，航程中組員要**持續監控**。',
+ ref:'CH 2.7.2.P1.3.2.2、P5',
+ ch:['不得宜，要照大型樂器座位表安排並持續監控','可以，越近越好','可以，只要繫好安全帶','大提琴只能託運']},
+{c:'bag', q:'CI-501（A330）44D 旅客的佔位行李排 44E，可以嗎？可以換位嗎？',
+ a:'**可以**，佔位行李要在旅客**鄰近座位**方便自己監管。\n旅客和行李**不可以任意換位**。',
+ ref:'CH 2.7.2.P2.3.4、3.5',
+ ch:['可以；但不能任意換位','不行，要隔一排','可以，而且可以隨時換位','不行，佔位行李只能靠窗']},
+{c:'bag', q:'SAFETY CHECK 或遇到亂流時，CBBG 要怎麼確認？',
+ a:'**再次目視確認「妥善放置」**。',
+ ref:'CH 2.7.2.P2.3.5',
+ ch:['再次目視確認妥善放置','請旅客抱著','移到廚房固定','不用特別確認']},
+{c:'bag', q:'旅客在機邊把手提行李改託運，要提醒什麼？',
+ a:'先拿出**貴重物品、證照、必備藥品、鋰電池、電子煙**等不能託運的東西。',
+ ref:'CH 2.7.1.P4.2.4.2',
+ ch:['拿出貴重物品、證照、藥品、鋰電池、電子煙','拿出液體就好','不用提醒，地勤會處理','只要拿出護照']},
+{c:'bag', q:'旅客帶嬰兒車上機？',
+ a:'地勤和座艙長**看客艙空間**協調；折疊式可放**上方置物櫃**，**輪子朝上**防滑。',
+ ref:'CH 2.7.1.P2.2.3.3',
+ ch:['看空間協調；折疊放上方櫃、輪子朝上','一律託運','放緊急出口旁','放走道上方便拿']},
+{c:'bag', q:'個人物品的件數和尺寸？超過怎麼辦？',
+ a:'**1 件**，**40×30×15 公分**，或長寬高**總和 ≤85 公分**；超過就**算進手提行李件數**。\n可放椅袋，但**不可超過座椅邊緣**垂直線。',
+ tip:'1 件、40×30×15、85 公分',
+ ref:'CH 2.7.1.P2.2.3.2',
+ ch:['1 件，40×30×15 或總和 85 公分；超過算手提行李','2 件，總和 115 公分','1 件，不限尺寸','超過直接託運，不用算件數']},
+{c:'bag', q:'旅行小物（TRGT）的年齡限制？什麼時候不能用？',
+ a:'**2 歲以上**兒童和成人可用（嬰兒不行）；兒童用時**鄰座要有成人**；**UM 不可用**。\n**滑行、起飛、降落**時不可用。',
+ ref:'附錄十六',
+ ch:['2 歲以上，UM 不行，滑行起降不能用','任何年齡都可以','12 歲以上才行','只有起降時可以用']},
+{c:'bag', q:'哪些座位**不能**放旅行小物？',
+ a:'**緊急出口座位**（含 A321/B738 窗戶出口排）。\n逃生通道座位：**A359 60 排 DEG**；**A35C 61A**；**A35D 50 排 DFG**；**B787 60 排 DEG、61A、61K**。',
+ ref:'附錄十六 P1 Rev43',
+ ch:['緊急出口和逃生通道座位（如 A359 60 排 DEG）','只有第一排','只有靠窗座位','全部座位都可以']},
+{c:'bag', q:'A359 旅客坐 64DEG 可以連結兩個旅行小物嗎？換成 B777 呢？',
+ a:'A359 中間三位 DEG，非走道只有 **E** 能放 → **不能連兩個**。\nB777 中間四位 DEFG，**E、F** 能放 → 可以連兩個；但連兩個時**不可沒繫安全帶橫躺**。',
+ ref:'附錄十六',
+ ch:['A359 不行（只有 E）；B777 可以（E、F）','兩種都可以','兩種都不行','A359 可以，B777 不行']},
+{c:'bag', q:'靠窗 ABC 或 HJK 只有走道位坐一個人，可以放旅行小物嗎？',
+ a:'只能放 **B**（或 **J**）。C、H 還是不行。',
+ ch:['只能放 B 或 J','可以放 C 或 H','整排都可以放','都不能放']},
+
+// ───────── 醫療・AED・往生 ─────────
+{c:'med', q:'三人急救小組，組員 3 要準備哪些裝備？',
+ a:'**EMK、UPK、POB、AED**。',
+ tip:'E-U-P-A：醫療箱、防護包、氧氣瓶、電擊器',
+ ref:'CH 3.3.P7.5.3.4',
+ ch:['EMK、UPK、POB、AED','EMK、FAK、毛毯、枕頭','AED、滅火器、手電筒','POB、救生衣、擴音器']},
+{c:'med', q:'Paging Doctor 後醫生要開 EMK 用藥，取藥原則？',
+ a:'至少**兩名組員在場**：**一人取藥、一人見證**。\n給醫護**藥品明細表**評估 → 依**號碼**給藥 → 給藥前**一起核對**藥品和號碼。',
+ more:'廣播：各位貴賓：現在客艙內有一位旅客身體不適需要醫療協助，如果您是具有證照的醫護人員，請您立即與空服員聯絡。謝謝。\nYour attention please, One passenger needs immediate medical attention. If you are certified medical personnel, please identify yourself to a flight attendant. Thank you.',
+ ref:'CH 3.3.P3.5.1.1.3',
+ ch:['兩名組員：一取藥一見證，給藥前一起核對號碼','一名組員取藥即可','讓醫生自己開箱拿','座艙長一個人負責']},
+{c:'med', q:'CI-054 AKL-BNE 段用了 AED，還能繼續飛回台北嗎？',
+ a:'AED **遺失、故障，或電擊貼片（含備份）用完** → **只能再飛一段**。',
+ ref:'CH 2.2.6.P1.2.4',
+ ch:['只能再續飛一個航段','不能再飛，要在 BNE 補','可以無限制繼續飛','要飛回 AKL 補']},
+{c:'med', q:'AED 故障排除方式？',
+ a:'按**訊息鍵**看狀態和排除方式；**拔電池再重插**強制檢測（注意：會**清除 AED 紀錄**）。',
+ ref:'CH 3.3.P3.5.1.3.3',
+ ch:['按訊息鍵；拔電池重插（會清紀錄）','用力拍打機身','換一片電擊貼片','關機等 10 分鐘']},
+{c:'med', q:'急救無效後的兩個標準用語？',
+ a:'經醫師完成認定 → **Certified Deceased**\n疑似無生命徵象、或醫師沒完成認定 → **No Vital Sign**',
+ ref:'CH 3.4.P1.3',
+ ch:['醫師認定 Certified Deceased；未認定 No Vital Sign','兩種都叫 No Vital Sign','醫師認定 No Vital Sign；未認定 Deceased','兩種都叫 Dead On Board']},
+{c:'med', q:'Certified Deceased 和 No Vital Sign，衛生袋怎麼處理不同？',
+ a:'**Certified Deceased**：拉鍊**全封**＋**專用封條**。\n**No Vital Sign**：拉鍊拉到**脖子**，**頭部開著**。',
+ tip:'有認定才封頭',
+ ref:'CH 3.4.P2.4.2.3.2',
+ ch:['認定的全封加封條；未認定的拉到脖子頭露出','兩種都全封','兩種都不用衛生袋','未認定的全封、認定的露頭']},
+{c:'med', q:'處理旅客往生，組員要穿哪些防護？',
+ a:'先**向家屬解說**處理方式和位置。穿 **UPK** 防護：**No.6 拋棄式乳膠手套、No.7 防護圍裙、No.8 吸水棉墊**。',
+ ref:'CH 3.4.P2.4.2.2.1 Rev42',
+ ch:['UPK 的乳膠手套、防護圍裙、吸水棉墊','EMK 的口罩和護目鏡','只要戴手套','救生衣和毛毯']},
+
+// ───────── 飛航作業 ─────────
+{c:'ops', q:'空機飛渡時，A350、B738、A321 哪些組員執勤？',
+ a:'**A350：1L、4R**；**B738：1L、3R**；**A321：1L、4R**。',
+ tip:'都有 1L；738 配 3R，其他 4R',
+ ref:'CH 1.1.4.P6.3.7.2.1',
+ ch:['A350 1L/4R、B738 1L/3R、A321 1L/4R','全部都是 1L/1R','A350 1L/2L、B738 1R/3L','A350 4L/4R、B738 2L/2R']},
+{c:'ops', q:'空機飛渡時，ACM 起降坐哪裡？',
+ a:'**A350：第 60 排以後**客位；**A330：第 27 排以後**客位。',
+ ref:'CH 1.1.4.P7 Rev43',
+ ch:['A350 第 60 排以後、A330 第 27 排以後','坐第一排','坐組員座椅','A350 第 27 排、A330 第 60 排']},
+{c:'ops', q:'旅客留在機上加油（A350），哪些門一定要有組員警戒？指示燈？',
+ a:'原則**所有門**都要；一定要的：**1L、2L、3L、4L**＋**1R 或 2R**＋**3R 或 4R**。\n**安全帶燈 OFF**、**禁菸燈 ON**。',
+ tip:'左邊全守、右邊各挑一；帶 OFF 菸 ON',
+ ref:'CH 2.3.P3',
+ ch:['左側四門全守＋右側前後各一；安全帶 OFF、禁菸 ON','只守 1L；兩個燈都 ON','只守右側；兩個燈都 OFF','不用守門；安全帶 ON、禁菸 OFF']},
+{c:'ops', q:'旅客留在機上加油：廣播？服務？洗手間？座椅？',
+ a:'持續 **Fueling 廣播**；**不能做客艙服務**（只做安全相關）；**可上洗手間**但不能聚集在走道、門邊、洗手間附近；**椅背豎直**、扶手餐桌腳踏板**收妥**。',
+ ref:'CH 2.3.P3',
+ ch:['持續 Fueling 廣播、不服務、可上洗手間不可聚集','可以照常送餐','禁止上洗手間','請旅客繫好安全帶不准動']},
+{c:'ops', q:'不預期中度以上亂流、兩響，餐車在走道上？休息區組員？',
+ a:'服務組員**就地踩煞車**，手上東西**放地上**；許可時推回廚房固定。\n休息區組員**繫好安全帶**等氣流穩定，下樓梯注意安全。',
+ more:'廣播：各位貴賓：我們（即將/正）飛過一段不穩定的氣流，請回到座位上將安全帶繫好，在安全帶指示燈熄滅前，請不要使用洗手間。',
+ ref:'CH 2.11.P4.4.6.2',
+ ch:['就地踩煞車、東西放地上；休息區組員繫安全帶','用最快速度推回廚房','扶著餐車站好繼續服務','休息區組員立刻出來幫忙']},
+{c:'ops', q:'超長程飛航是連續幾小時以上？哪些航線？',
+ a:'連續 **16 小時以上**。\n航線：TPE 往返 **AMS、FRA、JFK、LHR、PRG、FCO、VIE**。',
+ ref:'CH 2.17.1.P1.3.1 Rev. TR-01',
+ ch:['16 小時以上','12 小時以上','14 小時以上','18 小時以上']},
+{c:'ops', q:'超長程航線怎麼安排輪休？',
+ a:'執勤 **<19 小時 → 至少 4 小時**；**≥19 小時 → 至少 5 小時**。\n不中斷、平均分配；要分段的話每段 **≥1 小時**。',
+ tip:'19 是分界：4 小時 / 5 小時，每段至少 1 小時',
+ ref:'CH 2.17.1.P2.4.2.3.1',
+ ch:['<19h 至少 4h；≥19h 至少 5h；每段 ≥1h','<16h 至少 3h；≥16h 至少 4h','一律 6 小時','<19h 至少 2h；每段 ≥30 分']},
+{c:'ops', q:'B777 怎麼檢查 OFAR 緊急燈光？輪休時 AIRFLOW OFF 燈要怎樣？',
+ a:'**出發當日第一航班**，按 Main Control Panel 的「**BACKUP LIGHT/TEST**」。\n輪休時「AIRFLOW OFF」燈要**熄滅（OFF）**。',
+ ref:'CH 2.1.P6.4.2.1.7、CH 6.2.P2.3.3',
+ ch:['當日第一班按 BACKUP LIGHT/TEST；AIRFLOW OFF 燈要熄','每班都按 EMER LIGHT；AIRFLOW OFF 燈要亮','不用檢查；AIRFLOW OFF 燈要亮','落地後檢查；燈要閃']},
+{c:'ops', q:'旅客手機掉進商務艙電動座椅下面拿不出來？',
+ a:'確認**物品種類**、問有沒有**動過座椅**；確認**沒有燒焦味、沒起火**，才能移開椅墊小心拿。\nA350、A32Q、B777 移開後還找不到 → 座艙長登 **CLB**、落地交機務，加註「**FOR INFORMATION ONLY**」（不是座椅故障）。',
+ ref:'CH 1.4.P15.3.4.3',
+ ch:['先確認種類和有沒有動過座椅，無燒焦味才移椅墊拿','直接調整座椅把它夾出來','請旅客自己伸手拿','登 CLB 寫座椅故障']},
+{c:'ops', q:'Control List for Instructions Cards 是哪一版？A359 放哪？',
+ a:'**F-KE058 AM 版（0701 起）**，在 iCs / Library 查。A359 放在機上**風琴夾內**。',
+ ref:'附錄十九',
+ ch:['F-KE058 AM 版，機上風琴夾內','F-KE058 PM 版，座艙長 iPad','F-KE050 版，椅袋內','沒有版本，放 FAP 旁']},
+
+// ───────── A35D・A350 機型 ─────────
+{c:'a35', q:'A35D 哪裡有安全氣囊安全帶？商務艙可以放 CRS 嗎？',
+ a:'**商務艙**有安全氣囊安全帶 → 所以商務艙**不能放 CRS**（兒童安全座椅）。',
+ ref:'CH 2.7.2.P1.3.3.1、CH 2.16.P5.4.5.4.1',
+ ch:['商務艙；所以商務艙不能放 CRS','經濟艙；商務艙可以放 CRS','出口座位；可以放 CRS','全機都有；全機都不能放 CRS']},
+{c:'a35', q:'A35D「請繫安全帶」燈 OFF 時，有聲音嗎？',
+ a:'**沒有聲音**。',
+ ref:'CH 2.5.P3.4.4.1 Rev42',
+ ch:['沒有聲音','一響','兩響','三響']},
+{c:'a35', q:'A35D 商務艙扶手，滑行、起降（Safety Check）時要？',
+ a:'要**下壓（降下）**。',
+ ref:'CH 2.2.9.P2 Rev42',
+ ch:['下壓','抬起','不用管','拆掉']},
+{c:'a35', q:'A35D 的 AED 放在哪？',
+ a:'**2R 31G bin**（上方置物櫃）。',
+ ref:'CH 3.3.P2.5.1 Rev43',
+ ch:['2R 31G bin','1L 衣帽間','4L 廚房','駕駛艙']},
+{c:'a35', q:'A35D 安全須知卡放哪？',
+ a:'**座椅椅袋內插卡**。',
+ ref:'CH 2.1.P6.4.2.1.5',
+ ch:['座椅椅袋內插卡','上方置物櫃','座椅扶手內','前方螢幕裡']},
+{c:'a35', q:'A359／A35C／A35D 緊急聯絡駕駛艙的方式？',
+ a:'**PRIO + CAPT + SEND**（三型都一樣）。',
+ ch:['PRIO + CAPT + SEND','EMER + CALL','CAPT + RESET','ALL + CALL']},
+{c:'a35', q:'客艙 Emergency Light 開關在哪？',
+ a:'**A359：1L / 2L**　**A35C：1L / 4L**　**A35D：1L / 2L**',
+ tip:'只有 A35C 是 1L/4L',
+ ch:['A359 1L/2L、A35C 1L/4L、A35D 1L/2L','三型都是 1L/4L','三型都是 2L','A359 1L/4L、A35C 1L/2L']},
+{c:'a35', q:'A35D 的 FAP 在哪？',
+ a:'**1L 和 2L**。',
+ ch:['1L 和 2L','只有 1L','1L 和 4L','2L 和 3L']},
+{c:'a35', q:'A35D 擔架旅客放哪？',
+ a:'**4L**。L73 廁所有 **folding wall**，方便擔架進出。',
+ ch:['4L，L73 廁所有 folding wall','1L 商務艙','2L 中段','3R']},
+{c:'a35', q:'各機型滑梯 slide/raft 配置（單走道 single／雙走道 dual）？',
+ a:'**A359**：全部門**雙走道**。\n**A35C**：1、3 號門**單**；2、4 號門**雙**。\n**A35D**：只有 1 號門**單**；2、3、4 號門**雙**。',
+ tip:'A359 全雙；A35C 單數門單；A35D 只有 1 號單',
+ ch:['A359 全雙；A35C 1/3 單；A35D 只有 1 號單','三型全部雙走道','三型全部單走道','A35D 全雙；A359 1 號單']},
+{c:'a35', q:'IFAR 是什麼功能？',
+ a:'**阻擋客人擁擠**，讓逃生時**一次一人**下機，**預防掉落**。',
+ ch:['阻擋擁擠、一次一人、防掉落','照明緊急出口','自動充氣滑梯','聯絡駕駛艙']},
+{c:'a35', q:'SLIDE/RAFT 脫離（disengagement）步驟排順序',
+ ord:['Lift flap','Pull disengage handle','Inflate crew life vest','Board raft','Cut mooring line（或拉 release handle）'],
+ a:'Lift flap → Pull disengage handle → Inflate crew life vest → Board raft → Cut mooring line（刀子或拉 mooring line release handle）。\nA359、A35C、A35D **三型都一樣**。'},
+{c:'a35', q:'1L/1R SAFETY POSITION 的口令？',
+ a:'**A359、A35C**：「低頭！Keep Head Down!」\n**A35D**：「**彎腰，低頭！Bend forward! Keep Head Down!**」',
+ tip:'A35D 多一個「彎腰」',
+ ch:['A359/A35C 低頭；A35D 彎腰低頭','三型都是彎腰低頭','三型都是抱頭','A359 彎腰低頭；A35D 低頭']},
+{c:'a35', q:'客艙固定氧氣系統和使用時間？',
+ a:'**A359、A35C**：Oxygen Generators，**22 分鐘**（洗手間是 Gaseous Oxygen Cylinders）。\n**A35D**：**Gaseous Oxygen Cylinders**，**45 分鐘**。',
+ tip:'A35D 是氣瓶、45 分；其他是產生器、22 分',
+ ch:['A359/A35C 產生器 22 分；A35D 氣瓶 45 分','三型都是產生器 22 分','三型都是氣瓶 45 分','A35D 產生器 15 分']},
+{c:'a35', q:'A35D 劫機警示 ECAS（Emergency Crew Alert System）按鈕在哪？',
+ a:'**1L、2R、3L、G4AR**。',
+ ch:['1L、2R、3L、G4AR','只有 1L','1L、4L','駕駛艙門旁']},
+
+// ───────── 艙門操作 Drill ─────────
+{c:'door', q:'A350 Pre-flight Check 排順序',
+ ord:['Locking indicator locked','Door frame properly closed and the area cleared','Door mode in Park','Flag Out'],
+ a:'Locking indicator locked → Door frame closed & area cleared → Door mode in **Park** → Flag **Out**。'},
+{c:'door', q:'3rd All Call「Cabin Crew, All Doors in Flight」要做什麼？',
+ a:'扳到 **Flight**、收起 **Flag**：\nLocking indicator locked → Door frame closed & cleared → Door mode in **Flight** → Flag **In**。\n再到對門 **Cross Check**，最後 **Thumb up** 給對面組員。',
+ tip:'3rd = Flight + Flag In；4th = Park + Flag Out',
+ ch:['Door mode in Flight、Flag In，再 Cross Check 對門','Door mode in Park、Flag Out','Door mode in Flight、Flag Out','只要 Thumb up 就好']},
+{c:'door', q:'4th All Call「Cabin Crew, All Doors in Park」要做什麼？',
+ a:'扳到 **Park**、插回 **Flag**：Door mode in **Park** → Flag **Out**。\n到對門 **Cross Check** → **Thumb up**。',
+ tip:'3rd = Flight + Flag In；4th = Park + Flag Out',
+ ch:['Door mode in Park、Flag Out，再 Cross Check 對門','Door mode in Flight、Flag In','直接開門','Door mode in Park、Flag In']},
+{c:'door', q:'Cabin Door Opening 開門前檢查，排順序',
+ ord:['Sign off','Door Park','Area clear','Pressure light off','Thumb up（給外面人員）'],
+ a:'先**報告 CM 確認誰開** → Sign off → Door **Park** → Area clear → **Pressure light off** → Thumb up → 抓 assist handle 開門。',
+ tip:'燈・門・區・壓・讚'},
+{c:'door', q:'Cabin Door Closing 關門後檢查，排順序',
+ ord:['Locking indicator locked','Door frame properly closed and the area cleared','Door mode in Park','Flag Out','Thumb up（給外面人員）'],
+ a:'關門前**報告 CM** → 抓 assist handle 關門 → Locking indicator locked → Door frame closed & cleared → Door **Park** → Flag **Out** → Thumb up。'},
+{c:'door', q:'第四次 All Call 後，旅客離機前要確認什麼？',
+ a:'地勤開門時請旅客**稍候**；等艙門開啟完成、和地勤確認**門已開到定位**，才通知旅客離機。',
+ ref:'CH 2.4.P4',
+ ch:['請旅客稍候，確認門已開到定位才讓旅客離機','Fasten Seat Belt 燈一熄就讓旅客走','組員自己開門後馬上讓旅客走','地勤一敲門就讓旅客走']},
+{c:'door', q:'3rd All Call 後（門把在 Flight），門夾到 Door Barrier Strap 要重開？',
+ a:'組員：**先回報座艙長**，門把**保持原狀**，在門邊**警戒**。\n座艙長：**報告機長**後親自到門邊監督；排除後**回報機長**。\nCM 到了 → 門把放 Park → 做 **3 個 Door Check**（Park/Flag Out → 開門前檢查 → 關門後檢查）。',
+ more:'組員打給 CM：「我是 XXX，我的門夾到東西了。我在門邊警戒，等您過來。」',
+ ref:'CH 2.4.P5',
+ ch:['先回報座艙長、門把不動、門邊警戒，等座艙長來監督','自己馬上扳回 Park 重開','直接打給機長','等落地再處理']},
+{c:'door', q:'CI-831 曼谷落地、旅客都下了，4R 外面餐勤敲門要上餐？',
+ a:'通知 **CM 確認開門權責** → 目視、**口號手勢**指向目標 → **Thumb up**，**由內開門**。關門前通知 CM，關門後做艙門檢查（共 **2 個 Door Check**）。',
+ more:'組員：「我是 4R，外面餐勤敲門，我的門把在 Park，從裡面開，可以嗎？」\nCM：「確認門把在 Park，從裡面開，請開門。」',
+ ch:['先通知 CM 確認權責，檢查後 Thumb up 由內開門','直接讓餐勤從外面開','不理他，等地勤','先開門再通知 CM']},
+];
+
+</script>
+<script>
+// ---------- 狀態 ----------
+const KEY='egr5_v1';
+const S=Object.assign({known:{},wrong:{},cats:Object.keys(CATS),size:10},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+QS.forEach((q,i)=>q.id=i);
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>QS.filter(q=>S.cats.includes(q.c));
+let run=null; // {mode,list,i,right,wrongIds}
+
+function setHeader(t,back){$('#title').textContent=t;$('#backBtn').classList.toggle('hide',!back);window.scrollTo(0,0)}
+
+// ---------- 首頁 ----------
+function home(){
+  setHeader('✈️ EGR5 練習手冊',false);
+  const total=QS.length, known=Object.keys(S.known).length, wrong=Object.keys(S.wrong).length;
+  const pct=Math.round(known/total*100), C=2*Math.PI*36;
+  const p=pool().length;
+  app.innerHTML=`
+  <div class="hero">
+    <div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="36" fill="none" stroke="#e3e8ef" stroke-width="9"/>
+      <circle cx="42" cy="42" r="36" fill="none" stroke="#c8102e" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-known/total)}"/></svg><b>${pct}%</b></div>
+    <div><h2>已記住 ${known} / ${total} 題</h2><p>2026 EGR5 總題庫（12/08 版）<br>69 題＋26 題＋A35D＋艙門 Drill</p></div>
+  </div>
+  <div class="modes">
+    <button class="mode" onclick="start('card')"><span class="ic">🃏</span><div><b>記憶卡</b><span>看題目→想答案→翻面，自己判斷記住沒</span></div></button>
+    <button class="mode" onclick="start('quiz')"><span class="ic">✅</span><div><b>測驗</b><span>選擇題＋排順序，答完馬上看解答</span></div></button>
+    <button class="mode wrong" onclick="start('wrong')" ${wrong?'':'disabled style="opacity:.5"'}><span class="ic">📕</span><div><b>錯題本（${wrong}）</b><span>只練答錯或還不熟的，答對就移出</span></div></button>
+  </div>
+  <div class="sec-t">一次練幾題</div>
+  <div class="seg">${[10,20,0].map(n=>`<button class="${S.size===n?'on':''}" onclick="S.size=${n};save();home()">${n||'全部'}</button>`).join('')}</div>
+  <div class="sec-t">範圍（${p} 題）<button onclick="S.cats=${S.cats.length===Object.keys(CATS).length?'[]':'Object.keys(CATS)'};save();home()">${S.cats.length===Object.keys(CATS).length?'全不選':'全選'}</button></div>
+  <div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip ${S.cats.includes(k)?'on':''}" onclick="toggleCat('${k}')">${v.icon} ${v.name}<small>${QS.filter(q=>q.c===k).length}</small></button>`).join('')}</div>
+  <div class="sec-t"></div>
+  <button class="big ghost" onclick="if(confirm('清除所有進度和錯題本？'))(S.known={},S.wrong={},save(),home())">重設進度</button>
+  `;
+}
+function toggleCat(k){const i=S.cats.indexOf(k);i<0?S.cats.push(k):S.cats.splice(i,1);save();home()}
+
+function start(mode){
+  let list = mode==='wrong' ? QS.filter(q=>S.wrong[q.id]) : pool();
+  if(!list.length){alert('這個範圍沒有題目，先選範圍');return}
+  if(mode==='card'){ // 沒記住的先出
+    list=[...shuffle(list.filter(q=>!S.known[q.id])),...shuffle(list.filter(q=>S.known[q.id]))];
+  } else list=shuffle(list);
+  if(S.size && mode!=='wrong') list=list.slice(0,S.size);
+  run={mode,list,i:0,right:0,missed:[]};
+  mode==='card'?card():quiz();
+}
+function go(p){run=null;home()}
+
+function progress(){
+  const n=run.list.length;
+  return `<div class="bar"><i style="width:${run.i/n*100}%"></i></div><div class="count"><span>${run.i+1} / ${n}</span><span>${CATS[run.list[run.i].c].icon} ${CATS[run.list[run.i].c].name}</span></div>`;
+}
+function answerBlock(q){
+  return `<div class="ans">${md(q.a)}</div>
+   ${q.tip?`<div class="tipbox">${esc(q.tip)}</div>`:''}
+   ${q.more?`<details class="more"><summary>補充（廣播詞／細節）</summary><div>${esc(q.more)}</div></details>`:''}
+   ${q.ref?`<div class="ref">出處：${esc(q.ref)}</div>`:''}`;
+}
+
+// ---------- 記憶卡 ----------
+function card(){
+  if(run.i>=run.list.length) return result();
+  setHeader('🃏 記憶卡',true);
+  const q=run.list[run.i];
+  app.innerHTML=`${progress()}
+  <div class="flip" onclick="flipCard()"><div class="fc" id="fc">
+    <div class="face"><div class="tag">題目 ${S.known[q.id]?'・✓ 記過':''}</div><div class="q">${md(q.q)}</div>${q.ord?`<div class="small-note">（順序題：先在心裡排一次）</div>`:''}<div class="hint">👆 先想答案，再點一下翻面</div></div>
+    <div class="face b"><div class="tag">答案</div>${q.ord?`<div class="ans">${q.ord.map((s,i)=>`${i+1}. ${esc(s)}`).join('\n')}</div><div style="height:10px"></div>`:''}${answerBlock(q)}</div>
+  </div></div>
+  <div class="rate hide" id="rate"><button class="no" onclick="rateCard(false)">😵 還不熟</button><button class="yes" onclick="rateCard(true)">😀 記住了</button></div>`;
+  fitCard();
+}
+function fitCard(){ // 讓卡片高度跟內容一致
+  const fc=$('#fc'); const h=Math.max(...[...fc.children].map(f=>f.scrollHeight)); fc.style.minHeight=Math.max(340,h)+'px';
+}
+function flipCard(){const fc=$('#fc');if(fc.classList.contains('back'))return;fc.classList.add('back');$('#rate').classList.remove('hide');document.querySelectorAll('.more').forEach(d=>d.addEventListener('toggle',fitCard))}
+function rateCard(ok){
+  const q=run.list[run.i];
+  if(ok){S.known[q.id]=1;delete S.wrong[q.id];run.right++}
+  else{delete S.known[q.id];S.wrong[q.id]=1;run.missed.push(q)}
+  save();run.i++;card();
+}
+
+// ---------- 測驗 ----------
+function quiz(){
+  if(run.i>=run.list.length) return result();
+  setHeader(run.mode==='wrong'?'📕 錯題本':'✅ 測驗',true);
+  const q=run.list[run.i];
+  if(q.ord) return orderQ(q);
+  if(!q.ch){ // 沒有選項的題目改用記憶卡形式
+    return selfCheck(q);
+  }
+  const opts=shuffle(q.ch.map((t,i)=>({t,ok:i===0})));
+  run.opts=opts;
+  app.innerHTML=`${progress()}
+  <div class="qcard"><div class="q">${md(q.q)}</div>
+   <div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="pick(${i})"><span class="k">${'ABCD'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+   <div id="fb"></div></div>`;
+}
+function pick(i){
+  const q=run.list[run.i], btns=document.querySelectorAll('.opt'), ok=run.opts[i].ok;
+  btns.forEach((b,j)=>{b.disabled=true;if(run.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  mark(q,ok);
+}
+function mark(q,ok){
+  if(ok){run.right++;delete S.wrong[q.id];S.known[q.id]=1}
+  else{S.wrong[q.id]=1;delete S.known[q.id];run.missed.push(q)}
+  save();
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h4>${ok?'⭕ 答對了':'❌ 答錯了，記一下'}</h4>${answerBlock(q)}</div>
+   <button class="big" onclick="run.i++;quiz()">${run.i+1<run.list.length?'下一題 →':'看結果'}</button>`;
+  $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function selfCheck(q){
+  app.innerHTML=`${progress()}<div class="qcard"><div class="q">${md(q.q)}</div>
+   <button class="big ghost" id="show" onclick="this.remove();$('#sc').classList.remove('hide')">看答案</button>
+   <div id="sc" class="hide"><div style="height:12px"></div>${answerBlock(q)}<div class="rate" style="margin-top:14px"><button class="no" onclick="this.parentNode.parentNode.innerHTML='';markSelf(false)">😵 沒答出來</button><button class="yes" onclick="this.parentNode.parentNode.innerHTML='';markSelf(true)">😀 答對了</button></div></div><div id="fb"></div></div>`;
+}
+function markSelf(ok){mark(run.list[run.i],ok)}
+
+// 排順序
+function orderQ(q){
+  run.ordPool=shuffle(q.ord.map((t,i)=>({t,i})));
+  run.picked=[];
+  app.innerHTML=`${progress()}
+  <div class="qcard"><div class="q">${md(q.q)}</div>
+   <div class="small-note">照順序點下面的選項；點上面的格子可以退回</div>
+   <div class="slots" id="slots"></div><div class="pool" id="pool"></div><div id="fb"></div></div>`;
+  drawOrder();
+}
+function drawOrder(done){
+  const q=run.list[run.i];
+  $('#slots').innerHTML=q.ord.map((_,k)=>{
+    const p=run.picked[k]; let cls='slot'+(p?' fill':'');
+    if(done&&p) cls+=p.i===k?' ok':' bad';
+    return `<div class="${cls}" onclick="${done?'':`unpick(${k})`}"><span class="n">${k+1}</span><span>${p?esc(p.t):''}</span></div>`}).join('');
+  $('#pool').innerHTML=done?'':run.ordPool.map((o,k)=>`<button class="${run.picked.includes(o)?'used':''}" onclick="pickOrd(${k})">${esc(o.t)}</button>`).join('');
+}
+function pickOrd(k){const o=run.ordPool[k];if(run.picked.includes(o))return;run.picked.push(o);
+  const q=run.list[run.i];
+  if(run.picked.length===q.ord.length){drawOrder(true);const ok=run.picked.every((p,i)=>p.i===i);
+    mark(q,ok);
+    if(!ok) $('#fb').querySelector('.ans').insertAdjacentHTML('beforebegin',`<div class="ans" style="margin-bottom:8px"><b>正確順序</b>\n${q.ord.map((s,i)=>`${i+1}. ${esc(s)}`).join('\n')}</div>`);
+  } else drawOrder();
+}
+function unpick(k){run.picked.splice(k);drawOrder()}
+
+// ---------- 結果 ----------
+function result(){
+  setHeader('🎉 完成',true);
+  const n=run.list.length, r=run.right, pct=Math.round(r/n*100);
+  const msg=pct===100?'全對！太強了 ✨':pct>=80?'很不錯，錯的再看一次就穩了':pct>=60?'及格了，錯題本再刷一輪':'別急，多翻幾次卡就會記起來';
+  app.innerHTML=`<div class="result"><div class="score">${r}<span style="font-size:24px;color:#9aa4b2"> / ${n}</span></div><p>${msg}</p></div>
+   ${run.missed.length?`<div class="sec-t">這輪要再記的（已放進錯題本）</div><div class="list">${run.missed.map(q=>`<div>${CATS[q.c].icon} ${md(q.q)}</div>`).join('')}</div>`:''}
+   <button class="big" onclick="start('${run.mode}')">再來一輪</button>
+   ${Object.keys(S.wrong).length&&run.mode!=='wrong'?`<button class="big ghost" onclick="start('wrong')">練錯題本（${Object.keys(S.wrong).length}）</button>`:''}
+   <button class="big ghost" onclick="go('home')">回首頁</button>`;
+}
+home();
+</script>
+</body>
+</html>
